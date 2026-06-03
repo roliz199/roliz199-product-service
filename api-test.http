@@ -1,0 +1,155 @@
+@host = http://localhost:8080
+
+### Login
+# @name login
+POST {{host}}/auth/login
+Content-Type: application/json
+
+{
+    "USER": "admin",
+    "PASSWORD": "1234"
+}
+
+### consulta Todo
+GET {{host}}/consultaTodo
+Authorization: Bearer {{login.response.body.token}}
+
+
+### consulta por (ID, NOMBRE, RANGO PRECIOS)
+POST {{host}}/consulta
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{
+  "nombreProducto": "Escritorio2",
+  "claveProducto": null,
+  "precioMin": null,
+  "precioMax": null
+}
+
+### Crea
+POST {{host}}/crear
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{
+  "CLAVE_PRODUCTO": "USB005",
+  "NOMBRE_PRODUCTO": "Kingstom",
+  "PRECIO": 300.0,
+  "INDICADOR_VIGENCIA": "A",
+  "USUARIO_AUDITOR": "ADMIN"
+}
+
+### Actualiza
+@clave=1
+PATCH {{host}}/actualizar/{{clave}}
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{
+  "CLAVE_PRODUCTO": "DESK14",
+  "NOMBRE_PRODUCTO": "Impresora",
+  "PRECIO": 3200.0,
+  "INDICADOR_VIGENCIA": "A",
+  "USUARIO_AUDITOR": "ADMIN"
+}
+
+
+### GeneraReporte
+@clave=1
+POST {{host}}/generaExcel
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+[
+    {
+        "claveProducto": "LAP123",
+        "fechaRegistro": "2026-05-27T16:29:03.792",
+        "idTecnico": 1,
+        "identificadorNegocio": "PRD-20260527-143522",
+        "indicadorVigencia": "A",
+        "nombreProducto": "Laptop Gamer",
+        "precio": 2500,
+        "usuarioAuditor": "ADMIN"
+    },
+    {
+        "claveProducto": "LAP001",
+        "fechaRegistro": "2026-05-27T17:40:37.883",
+        "idTecnico": 2,
+        "identificadorNegocio": "PRD-20260527-000001",
+        "indicadorVigencia": "A",
+        "nombreProducto": "Laptop Lenovo IdeaPad",
+        "precio": 12000,
+        "usuarioAuditor": "ADMIN"
+    },
+    {
+        "claveProducto": "MOU001",
+        "fechaRegistro": "2026-05-27T17:40:37.889",
+        "idTecnico": 3,
+        "identificadorNegocio": "PRD-20260527-000002",
+        "indicadorVigencia": "A",
+        "nombreProducto": "Mouse Logitech G203",
+        "precio": 450,
+        "usuarioAuditor": "ADMIN"
+    },
+    {
+        "claveProducto": "TEC001",
+        "fechaRegistro": "2026-05-27T17:40:37.896",
+        "idTecnico": 4,
+        "identificadorNegocio": "PRD-20260527-000003",
+        "indicadorVigencia": "A",
+        "nombreProducto": "Teclado Mecánico Redragon",
+        "precio": 1100,
+        "usuarioAuditor": "ADMIN"
+    },
+    {
+        "claveProducto": "MON001",
+        "fechaRegistro": "2026-05-27T17:40:37.901",
+        "idTecnico": 5,
+        "identificadorNegocio": "PRD-20260527-000004",
+        "indicadorVigencia": "A",
+        "nombreProducto": "Monitor Samsung 24\"",
+        "precio": 3200,
+        "usuarioAuditor": "ADMIN"
+    },
+    {
+        "claveProducto": "SSD001",
+        "fechaRegistro": "2026-05-27T17:40:37.905",
+        "idTecnico": 6,
+        "identificadorNegocio": "PRD-20260527-000005",
+        "indicadorVigencia": "A",
+        "nombreProducto": "Disco SSD Kingston 480GB",
+        "precio": 850,
+        "usuarioAuditor": "ADMIN"
+    },
+    {
+        "claveProducto": "USB005",
+        "fechaRegistro": "2026-05-27T17:39:15.045552",
+        "idTecnico": 7,
+        "identificadorNegocio": "PRD-20260527-173915",
+        "indicadorVigencia": "A",
+        "nombreProducto": "Kingstom",
+        "precio": 300,
+        "usuarioAuditor": "ADMIN"
+    },
+    {
+        "claveProducto": "BCN010",
+        "fechaRegistro": "2026-05-27T17:40:28.216083",
+        "idTecnico": 8,
+        "identificadorNegocio": "PRD-20260527-174028",
+        "indicadorVigencia": "A",
+        "nombreProducto": "Bocina JOYO",
+        "precio": 1000,
+        "usuarioAuditor": "ADMIN"
+    },
+    {
+        "claveProducto": "MRSHL010",
+        "fechaRegistro": "2026-05-27T17:40:41.366613",
+        "idTecnico": 9,
+        "identificadorNegocio": "PRE-20260527-174041",
+        "indicadorVigencia": "A",
+        "nombreProducto": "Audifonos Marshall",
+        "precio": 3200,
+        "usuarioAuditor": "ADMIN"
+    }
+]
